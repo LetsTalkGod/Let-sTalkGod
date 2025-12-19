@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Let’s Talk God</title>
+  <meta name="description" content="A curated Christian resource site: Scripture study, Fathers, Councils, apologetics, prayer, and tools." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="brand-mark">✝</span>
+        <span class="brand-text">Let’s Talk God</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#scripture">Scripture</a>
+        <a href="#fathers">Fathers</a>
+        <a href="#councils">Councils</a>
+        <a href="#apologetics">Apologetics</a>
+        <a href="#prayer">Prayer</a>
+        <a href="#tools">Tools</a>
+        <a href="#library">Library</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Let’s Talk God. A real resource library, not a random link dump.</h1>
+          <p class="lead">
+            Curate Scripture, patristics, councils, and study tools in one place. Search your library, add your own notes, and share clean links.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#library">Browse Library</a>
+            <a class="btn" href="#how">How it works</a>
+          </div>
+
+          <div class="hero-badges">
+            <span class="badge">Mobile friendly</span>
+            <span class="badge">Searchable</span>
+            <span class="badge">Easy to expand</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h2 class="h-sm">Quick Add</h2>
+          <p class="muted">Add a new resource locally (stored in your browser). Export later.</p>
+
+          <form id="addForm" class="form">
+            <label>
+              Title
+              <input required name="title" placeholder="e.g., Athanasius on the Incarnation" />
+            </label>
+
+            <label>
+              Category
+              <select name="category">
+                <option>Scripture</option>
+                <option>Fathers</option>
+                <option>Councils</option>
+                <option>Apologetics</option>
+                <option>Prayer</option>
+                <option>Tools</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>
+              Link
+              <input required name="url" placeholder="https://..." />
+            </label>
+
+            <label>
+              Notes (optional)
+              <textarea name="notes" rows="3" placeholder="Why it matters, key quote, where it fits..."></textarea>
+            </label>
+
+            <button class="btn primary" type="submit">Add Resource</button>
+            <button class="btn" id="exportBtn" type="button">Export JSON</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="how">
+      <h2>How it works</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Curated structure</h3>
+          <p>Use categories like Scripture, Fathers, Councils, Apologetics, Prayer, and Tools.</p>
+        </div>
+        <div class="card">
+          <h3>Search and filter</h3>
+          <p>Find resources fast by keyword, category, or tags.</p>
+        </div>
+        <div class="card">
+          <h3>Own your data</h3>
+          <p>Resources are stored locally in your browser. Export anytime as JSON.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="scripture">
+      <h2>Scripture</h2>
+      <p class="muted">Core study starting points.</p>
+      <div class="grid" id="scriptureGrid"></div>
+    </section>
+
+    <section class="wrap section" id="fathers">
+      <h2>Church Fathers</h2>
+      <p class="muted">Primary sources and collections.</p>
+      <div class="grid" id="fathersGrid"></div>
+    </section>
+
+    <section class="wrap section" id="councils">
+      <h2>Councils and Canons</h2>
+      <p class="muted">Conciliar texts and historical references.</p>
+      <div class="grid" id="councilsGrid"></div>
+    </section>
+
+    <section class="wrap section" id="apologetics">
+      <h2>Apologetics</h2>
+      <p class="muted">Argumentation, objections, and responses.</p>
+      <div class="grid" id="apologeticsGrid"></div>
+    </section>
+
+    <section class="wrap section" id="prayer">
+      <h2>Prayer and Spiritual Life</h2>
+      <p class="muted">Prayer rules, hymns, and devotion resources.</p>
+      <div class="grid" id="prayerGrid"></div>
+    </section>
+
+    <section class="wrap section" id="tools">
+      <h2>Study Tools</h2>
+      <p class="muted">Lexicons, interlinear tools, manuscripts, and reference sites.</p>
+      <div class="grid" id="toolsGrid"></div>
+    </section>
+
+    <section class="wrap section" id="library">
+      <div class="library-head">
+        <div>
+          <h2>Library</h2>
+          <p class="muted">Search everything, including what you add.</p>
+        </div>
+
+        <div class="library-controls">
+          <input id="searchInput" class="search" placeholder="Search title, notes, category..." />
+          <select id="categoryFilter" class="select">
+            <option value="All">All categories</option>
+            <option value="Scripture">Scripture</option>
+            <option value="Fathers">Fathers</option>
+            <option value="Councils">Councils</option>
+            <option value="Apologetics">Apologetics</option>
+            <option value="Prayer">Prayer</option>
+            <option value="Tools">Tools</option>
+            <option value="Other">Other</option>
+          </select>
+          <button class="btn danger" id="clearLocalBtn" type="button">Clear Local</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" aria-label="Resource library">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Notes</th>
+              <th>Link</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="libraryBody"></tbody>
+        </table>
+      </div>
+
+      <p class="tiny muted" id="statusLine"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="muted">Built for study, not noise. Add your own sources, verify everything, and keep it clean.</p>
+      <p class="tiny muted">Local storage only. Export JSON to back up.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
